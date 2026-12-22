@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Rules
 
-- This is a public repository. Everything that can be read publicly is written in English: README, CLAUDE.md, `docs/`, code comments, test names, CLI output and error messages, commit messages, and texts on GitHub. Write these texts following the `anthropic-skills:vermenschlichen` skill (load it first; apply its rules to English). Conversations with the maintainer stay in German. `internal/repocheck` fails on German umlauts, sharp s and the German opening quotation mark (U+201E) in tracked files outside the German UI strings in `runtime/src/00-core.js`; it does not catch German without these characters.
+- This is a public repository. Everything that can be read publicly is written in English: README, CLAUDE.md, `docs/`, code comments, test names, CLI output and error messages, commit messages, and texts on GitHub. Write these texts following the `en-unsloop:en-unsloop` skill (load it first; here its rules cover code comments and CLI output too, and its American spelling applies to new texts, while existing ones keep theirs). Conversations with the maintainer stay in German. `internal/repocheck` fails on German umlauts, sharp s and the German opening quotation mark (U+201E) in tracked files outside the German UI strings in `runtime/src/00-core.js`; it does not catch German without these characters.
 - The browser UI stays bilingual: German and English strings live side by side in the `TEXT` table in `runtime/src/00-core.js`, and the language follows the browser.
 - UI texts stay short: labels instead of explanations, hints in a status line rather than in paragraphs or banners, key help as key chips. No area of the start screen or the presenter view stays empty while it is in use: an empty area reads as a fault, so it shows what it stands for, even when that repeats another area. The one exception the maintainer chose: the status line of the start screen (E25) has its controls at the left, and its middle, while no message stands there, and its right part stay empty. Check a new or changed screen with a screenshot at 1280 × 800 before reporting it done.
 - Test data, work folders and intermediate files stay inside the project, in git-ignored folders (`tests/.out/`, `testdata/`). Write nothing to the maintainer's other folders (`~/Documents`, the home folder, `/tmp`), also not for a quick check; convert or copy private decks only into `tests/.out/`. The one exception: `scripts/pptxref/pptxref.sh` copies the bundled fonts into `~/Library/Fonts` for the duration of a run and removes them at the end.
@@ -29,11 +29,11 @@ go test -run TestGoldenKeynote -v ./cmd/deckfold
 DECKFOLD_OFFLINE=1 go test ./...   # skips the golden test that downloads remote fonts
 go run ./cmd/deckfold deck.pptx -o tests/.out/x.html --force --keep-assets   # embed pictures and fonts unchanged
 go run ./cmd/deckfold deck.pptx -o tests/.out/x.html --force --no-cache      # encode every picture again, keep nothing beside the output
-go run ./cmd/deckfold <deck.html|export-folder|deck.pptx> -o /tmp/x.html --force
+go run ./cmd/deckfold <deck.html|export-folder|deck.pptx> -o tests/.out/x.html --force
 go run ./cmd/deckfold x.html --content x.json   # the slide text of a finished file (or x.md)
 go run ./scripts/pptxgen          # rewrite the public PowerPoint feature decks in fixtures/pptx/src
 (cd scripts/three && go run .)    # rebuild runtime/dist/three.js (pinned three.js, own Go module with esbuild)
-DECKFOLD_BUNDLED_FONTS=1 go run ./cmd/deckfold deck.pptx -o /tmp/x.html --force   # ignore installed fonts
+DECKFOLD_BUNDLED_FONTS=1 go run ./cmd/deckfold deck.pptx -o tests/.out/x.html --force   # ignore installed fonts
 scripts/release.sh 0.1.0       # six binaries (darwin/windows/linux x amd64/arm64, CGO_ENABLED=0) into dist/
 ```
 
